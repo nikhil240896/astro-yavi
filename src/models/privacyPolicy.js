@@ -1,0 +1,22 @@
+const mongoose = require("mongoose");
+
+const privacyPolicySchema = new mongoose.Schema({
+  privacyPolicy: {
+    type: Map,
+    of: String,
+    default: () => new Map(),
+    required: true,
+  },
+  type: {
+    type: String,
+    enum: ["user", "astrologer"],
+    required: true,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+const PrivacyPolicy = mongoose.model("PrivacyPolicy", privacyPolicySchema);
+module.exports = PrivacyPolicy;
